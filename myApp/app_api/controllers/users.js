@@ -11,14 +11,14 @@ const login = async(req,res) =>{
     return res.status(400).json({message:"All fields must be enterd"})
   }
   try{
-   const result = await User.authenticate()(email, password);
-    if(!user){
-      return res.status(404).json({message: "User not found"});
-    }
-    if(user.password !== password){
-      return res.status(401).json({message: "Invalid password"});
-    }
     
+    const { user } = await User.authenticate()(email, password);
+
+
+    if(!user){
+      return res.status(401).json({message: "Invalid email or password"});
+    }
+
     res.status(200).json({message: "Login successful"});
 
 
