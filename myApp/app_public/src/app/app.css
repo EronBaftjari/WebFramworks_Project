@@ -1,0 +1,10 @@
+.about {
+  min-height: 100vh;            /* at least the full height of the screen */
+  padding: 40px 60px;           /* space inside the edges */
+  background: #140f1f;
+  color: #f1eef7;
+  font-family: "Segoe UI", sans-serif;
+}
+h1 { margin-top: 0; }
+a { color: #a855f7; }
+footer { margin-top: 30px; color: #8b84a0; font-size: 13px; }
