@@ -44,6 +44,9 @@ passport.deserializeUser(User.deserializeUser());
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// serve the built Angular files at /build (e.g. /build/browser/main.js)
+app.use('/build', express.static(path.join(__dirname, 'app_public', 'build')));
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/api',apiRouter);

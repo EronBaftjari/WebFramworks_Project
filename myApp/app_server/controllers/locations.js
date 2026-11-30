@@ -11,7 +11,7 @@ const login = (req, res) => {
 };
 
 
-// AFTER
+
 const register = async (req, res) => {
 
   if (req.method === 'GET') {
@@ -50,7 +50,13 @@ const information = async function(req, res){
 };
 
 
+// about page: Pug gives the page shell, Angular fills in <app-root>
+const about = (req, res) => {
+  res.render('about', { title: 'About - Music App' });
+};
+
 module.exports = {
+   about,
 
    login,
    register,

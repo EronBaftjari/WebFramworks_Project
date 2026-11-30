@@ -16,6 +16,7 @@ router.post('/login', passport.authenticate('local', {
 router.get('/register', ctrlLocations.register);     // open the page -> show form
 router.post('/register', ctrlLocations.register);
 router.get('/information', ctrlLocations.information);
+router.get('/about', ctrlLocations.about);           // Angular about page
 router.get('/', function (req, res) { res.redirect('/login'); });
 
 module.exports = router;
