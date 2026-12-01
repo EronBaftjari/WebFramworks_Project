@@ -13,6 +13,23 @@ var apiRouter = require('./app_api/routes/index');
 
 var app = express();
 
+var fs = require('fs');
+var http = require('http');
+var https = require('https');
+
+if (fs.existsSync('./sslcert/key.pem') && fs.existsSync('./sslcert/cert.pem')) {
+  var privateKey  = fs.readFileSync('./sslcert/key.pem', 'utf8');
+  var certificate = fs.readFileSync('./sslcert/cert.pem', 'utf8');
+  var credentials = {key: privateKey, cert: certificate};
+
+  var httpServer = http.createServer(app);
+  var httpsServer = https.createServer(credentials, app);
+
+  httpServer.listen(8000);
+  httpsServer.listen(443);
+  console.log('HTTP on 8000, HTTPS on 443');
+}
+
 // view engine setup
 app.set('views', path.join(__dirname,'app_server', 'views'));
 app.set('view engine', 'pug');
