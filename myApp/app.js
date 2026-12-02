@@ -1,3 +1,4 @@
+require('dotenv').config();
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -17,7 +18,7 @@ var fs = require('fs');
 var http = require('http');
 var https = require('https');
 
-if (fs.existsSync('./sslcert/key.pem') && fs.existsSync('./sslcert/cert.pem')) {
+if (!process.env.RENDER && fs.existsSync('./sslcert/key.pem') && fs.existsSync('./sslcert/cert.pem')) {
   var privateKey  = fs.readFileSync('./sslcert/key.pem', 'utf8');
   var certificate = fs.readFileSync('./sslcert/cert.pem', 'utf8');
   var credentials = {key: privateKey, cert: certificate};

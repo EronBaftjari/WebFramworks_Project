@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const dbURI = 'mongodb+srv://eron1:eron12345@cluster0.7xwa96h.mongodb.net/MusicApp';
+const dbURI = process.env.MONGODB_URI;
 
 mongoose.connection.on('disconnected',()=>{
 

@@ -1,7 +1,7 @@
 const axios = require('axios');
 
 const apiOptions = {
-  server: 'http://localhost:3000'
+  server: 'http://localhost:' + (process.env.PORT || 3000)
 };
 
 const login = (req, res) => {
@@ -30,6 +30,9 @@ const register = async (req, res) => {
 };
 
 const information = async function(req, res){
+    if (!req.isAuthenticated()) {
+        return res.redirect('/login');
+    }
     try{
     const response = await axios.get(apiOptions.server + '/api/songsList');
     const songs = response.data; 
