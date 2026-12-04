@@ -67,7 +67,8 @@ app.use('/build', express.static(path.join(__dirname, 'app_public', 'build')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-// allow the Angular app to call my API (Angular Lab 2, Exercise 33)
+
+
 const cors = require('cors');
 app.use('/api', cors({
   origin: ['http://localhost:4200', 'http://localhost:3000'],

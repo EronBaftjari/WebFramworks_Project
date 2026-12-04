@@ -1,0 +1,8 @@
+<!-- songs from my API, fetched by the SongData service -->
+<h2>My Songs</h2>
+<p>Total songs: {{ songs.length }}</p>
+<ul>
+  @for (song of songs; track song._id) {
+    <li>{{ song.title }} ({{ song.album }}) – played {{ song.played }} times</li>
+  }
+</ul>
